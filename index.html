@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dale Clicker — The Polyester Ascension</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#18181b;--panel2:#202024;--line:#34343b;--text:#efeff1;--muted:#adadb8;--purple:#9146ff;--green:#00f5a0;--gold:#ffdc7a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39215e 0,transparent 48%),var(--bg);color:var(--text);font:600 14px/1.45 Inter,"Segoe UI",Arial,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #53fcff;outline-offset:3px}.ticker{height:42px;padding:0 16px;display:flex;align-items:center;gap:12px;background:#18181b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.live{flex:none;color:white;background:#eb0400;border-radius:4px;padding:3px 7px;font-size:10px;letter-spacing:1px}.ticker-text{overflow:hidden;white-space:nowrap;flex:1;color:#dedee3;font-size:12px}.ticker-text span{display:inline-block;animation:scroll 30s linear infinite}.top-actions{display:flex;gap:6px}.mini,.tab,.button,.perk{border:1px solid var(--line);border-radius:6px;background:#242428;padding:7px 10px}.mini{font-size:11px;color:var(--muted)}.mini:hover,.tab:hover{border-color:var(--purple);color:white}.brand{max-width:1440px;margin:auto;padding:18px 22px 14px;display:flex;align-items:baseline;gap:12px}.brand h1{font-size:clamp(23px,4vw,34px);line-height:1;margin:0;letter-spacing:1px}.brand h1 span{color:#bf94ff}.brand small{color:var(--muted);letter-spacing:1px}.layout{max-width:1440px;margin:0 auto;padding:0 16px 20px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.9fr);gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid #303036;border-radius:9px;overflow:hidden;box-shadow:0 8px 24px #0004}.panel-head{padding:13px 15px;background:var(--panel2);border-bottom:1px solid #303036;display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.main-panel{position:relative}.clickzone{height:clamp(340px,55vw,570px);min-height:340px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#512789 0,#241832 48%,#18181b 83%);border-bottom:1px solid #4b3768;touch-action:manipulation}.clickzone:before,.clickzone:after{content:"";position:absolute;width:min(72%,390px);aspect-ratio:1;border:1px dashed #b464ff47;border-radius:50%;animation:spin 30s linear infinite;pointer-events:none}.clickzone:after{width:min(57%,300px);border-color:#55c9ff45;animation-direction:reverse;animation-duration:19s}.portrait{position:relative;z-index:1;display:block;width:clamp(220px,38vw,340px);aspect-ratio:1;padding:0;overflow:hidden;border:4px solid #bf94ff;border-radius:50%;background:#21182d;box-shadow:0 0 55px #9146ff77, inset 0 0 30px #9146ff33;transition:transform .14s,filter .14s;touch-action:manipulation}.portrait:hover{transform:scale(1.025);filter:brightness(1.08)}.portrait:active,.portrait.hit{animation:hit .2s ease}.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:50%;pointer-events:none;user-select:none;-webkit-user-drag:none}.portrait[data-emoji]:after{content:attr(data-emoji);position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(110px,20vw,190px);background:radial-gradient(circle at 40% 35%,#4b3266,#18181b 72%);pointer-events:none}.float{position:absolute;z-index:4;pointer-events:none;color:var(--green);font-size:21px;font-weight:900;text-shadow:0 0 12px #00f5a0;animation:floatup .9s ease-out forwards}.event{position:absolute;z-index:3;top:58%;left:-115px;width:108px;height:108px;display:grid;place-items:center;border:2px solid #ffd166;border-radius:50%;background:#281c32;box-shadow:0 0 34px #ffd166aa;font-size:50px;animation:drift 7s linear forwards}.event img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}.event.julio{left:calc(50% - 54px);top:calc(50% - 54px);animation:julioSwarm 7s ease-in-out forwards}.click-hint{text-align:center;padding:10px;color:var(--muted);font-size:12px}.resources{padding:0 16px 16px}.currency-card{padding:16px;border:1px solid #9146ff77;border-radius:8px;background:linear-gradient(135deg,#9146ff20,#18181b);text-align:center}.currency{font-size:clamp(34px,5vw,52px);line-height:1.12;font-weight:900;letter-spacing:-1px;text-shadow:0 0 18px #9146ff66}.currency-label{margin-top:5px;color:#bf94ff;font-size:11px;font-weight:800;letter-spacing:1.5px}.statline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin-top:9px}.statline strong{color:var(--text)}.meter-wrap{margin:14px 1px}.meter-label{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted);font-size:11px}.meter{height:9px;border-radius:10px;overflow:hidden;background:#30303a}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4a83,#ffd166);transition:width .12s}.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.statbox{padding:10px;border:1px solid #303036;border-radius:7px;background:#1b1b1f}.statbox span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.statbox strong{font-size:14px}.right-column{display:grid;gap:14px}.evolution{min-height:250px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px 16px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#593c8250,transparent 68%),#15151b;text-align:center}.evolution:before{content:"";position:absolute;width:220px;aspect-ratio:1;border-radius:50%;background:conic-gradient(transparent,#a545ff55,transparent,#55c9ff44,transparent);filter:blur(9px);animation:spin 14s linear infinite}.hero{z-index:1;position:relative;width:150px;aspect-ratio:1;border:3px solid #bf94ff;border-radius:50%;overflow:hidden;background:#21182d;box-shadow:0 0 30px #9146ff55}.hero img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 18%}.hero[data-emoji]:after{content:attr(data-emoji);position:absolute;inset:0;display:grid;place-items:center;font-size:85px;background:#21182d}.era-tag,.era-name,.era-desc{z-index:1}.era-tag{position:absolute;top:12px;left:12px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:1.4px}.era-name{font-size:17px;font-weight:800;margin-top:9px}.era-desc{max-width:360px;color:var(--muted);font-size:11px;margin-top:3px}.milestones{padding:0 14px 14px}.workers-title{display:flex;justify-content:space-between;gap:8px;margin:12px 0 7px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.worker-stage{min-height:48px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px;border:1px dashed #48434f;border-radius:7px;background:#111114}.worker{font-size:21px}.worker-count,.empty-workers{color:var(--muted);font-size:11px}.shop-tabs{display:flex;gap:6px;padding:10px 10px 0}.tab{flex:1;padding:8px 4px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}.tab.active{color:white;border-color:var(--purple);background:#9146ff30;box-shadow:inset 0 -2px var(--purple)}.shop-content{padding:10px;max-height:510px;overflow:auto}.era-content{max-height:510px;overflow:auto}.item{padding:10px;margin-bottom:8px;border:1px solid #333339;border-radius:7px;background:#1e1e22}.item:last-child{margin-bottom:0}.item-top{display:flex;align-items:center;gap:8px}.item-icon{font-size:23px;width:31px;text-align:center;flex:none}.item-title{font-size:12px;font-weight:800;line-height:1.25}.item-owned{margin-left:auto;color:var(--green);font-size:11px;white-space:nowrap}.item-desc{margin:5px 0 8px 39px;color:var(--muted);font-size:10px}.item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-left:39px}.item-cost{color:var(--gold);font-size:11px}.buy{padding:6px 9px;border:1px solid var(--purple);border-radius:5px;background:var(--purple);color:white;font-size:10px;font-weight:800}.buy:hover:not(:disabled),.button:hover:not(:disabled){background:#772ce8}.buy:disabled,.button:disabled,.perk:disabled{opacity:.4;cursor:not-allowed}.locked{opacity:.68}.badge{color:#53fcff;font-size:9px}.bottom-grid{max-width:1440px;margin:0 auto 24px;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide-panel{padding:14px;border:1px solid #303036;border-radius:8px;background:#18181b}.wide-panel h3{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase}.prestige-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.prestige-copy{flex:1;min-width:200px;color:var(--muted);font-size:11px}.prestige-copy strong{color:var(--gold)}.button{background:var(--purple);border-color:var(--purple);font-weight:800}.perk-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.perk{padding:6px 8px;font-size:10px}.perk:hover:not(:disabled){border-color:var(--purple)}.achievement-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.achievement{padding:7px 3px;border:1px solid #ffffff12;border-radius:6px;text-align:center;opacity:.38;filter:grayscale(1)}.achievement.unlocked{opacity:1;filter:none;border-color:#ffd16666;background:#ffd1660e}.achievement span{display:block;font-size:18px}.achievement small{display:block;color:var(--muted);font-size:9px;line-height:1.2}.toast-stack{position:fixed;z-index:20;top:52px;right:14px;display:grid;gap:7px;pointer-events:none}.toast{max-width:min(360px,90vw);padding:10px 13px;border:1px solid var(--purple);border-radius:6px;background:#1f1f23;box-shadow:0 0 22px #9146ff44;font-size:12px}.toast strong{color:var(--gold)}.modal{display:none;position:fixed;z-index:30;inset:0;align-items:center;justify-content:center;padding:16px;background:#05060bd9}.modal.open{display:flex}.modal-card{width:min(600px,100%);padding:18px;border:1px solid var(--purple);border-radius:9px;background:#18181b}.modal-card h2{margin:0 0 8px}.modal-card p{color:var(--muted);font-size:11px}.modal-card textarea{width:100%;min-height:130px;padding:10px;border:1px solid var(--line);border-radius:7px;background:#090a12;color:white;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.footer{padding:0 12px 20px;text-align:center;color:#777;font-size:10px}.lightning{position:fixed;inset:0;z-index:10;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#c4f2ff9c 49%,#7453ff8c 51%,transparent 61%);opacity:0}.lightning:before,.lightning:after{content:"";position:absolute;top:-8%;height:112%;opacity:0;filter:drop-shadow(0 0 10px #c4f2ff) drop-shadow(0 0 28px #7453ff)}.lightning:before{left:35%;width:min(32vw,360px);background:linear-gradient(90deg,#91eaff,#fff 48%,#b9a0ff);clip-path:polygon(57% 0,40% 20%,55% 20%,22% 51%,44% 47%,28% 72%,47% 67%,35% 100%,73% 59%,54% 62%,80% 32%,59% 36%,76% 0);transform:scaleY(.15);transform-origin:top}.lightning:after{left:49%;width:min(27vw,300px);background:linear-gradient(90deg,#8cecff,#fff 50%,#b9a0ff);clip-path:polygon(48% 0,38% 24%,54% 24%,25% 53%,44% 48%,31% 78%,52% 70%,42% 100%,69% 64%,54% 66%,76% 35%,58% 39%,68% 0);transform:scaleY(.15);transform-origin:top}.lightning.flash{animation:flash .8s ease-out}.lightning.flash:before{animation:bolt .8s ease-out}.lightning.flash:after{animation:bolt .8s .06s ease-out}.god-mode .clickzone{box-shadow:inset 0 0 35px #55c9ff88}.shake{animation:shake .4s}@keyframes scroll{to{transform:translateX(-35%)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes hit{50%{transform:scale(1.08)}}@keyframes floatup{to{transform:translateY(-90px);opacity:0}}@keyframes drift{0%{left:-125px;top:68%;opacity:0}10%,90%{opacity:1}100%{left:calc(100% + 125px);top:25%;opacity:0}}@keyframes julioSwarm{0%{transform:translate(-18vw,-12vh) rotate(-18deg);opacity:0}8%{opacity:1}18%{transform:translate(10vw,-18vh) rotate(16deg)}32%{transform:translate(18vw,4vh) rotate(-12deg)}46%{transform:translate(8vw,19vh) rotate(20deg)}60%{transform:translate(-14vw,15vh) rotate(-20deg)}74%{transform:translate(-19vw,-3vh) rotate(12deg)}90%{opacity:1}100%{transform:translate(15vw,-16vh) rotate(24deg);opacity:0}}@keyframes flash{10%{opacity:1}30%{opacity:0}42%{opacity:.7}100%{opacity:0}}@keyframes bolt{0%{opacity:0;transform:scaleY(.12)}8%{opacity:1;transform:scaleY(1)}22%{opacity:.25}33%{opacity:1}100%{opacity:0;transform:scaleY(1)}}@keyframes shake{25%{transform:translate(5px,-3px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.9fr)}}@media(max-width:700px){.ticker{padding:0 8px;gap:7px}.top-actions{gap:3px}.mini{padding:5px;font-size:9px}.ticker-text{font-size:10px}.brand{display:block;padding:15px 12px 12px}.brand small{display:block;margin-top:5px;font-size:10px}.layout{display:flex;flex-direction:column;padding:0 9px 14px}.main-panel,.right-column{width:100%}.clickzone{height:min(108vw,470px);min-height:310px}.portrait{width:min(68vw,300px)}.event{width:88px;height:88px;font-size:40px}.resources{padding:0 10px 12px}.right-column{gap:10px}.shop-content{max-height:440px}.bottom-grid{display:flex;flex-direction:column;padding:0 9px}.achievement-grid{grid-template-columns:repeat(4,1fr)}.toast-stack{right:7px;left:7px}.toast{justify-self:end}}
+.info-content{max-height:min(70vh,600px);overflow:auto}.info-content h3{margin:16px 0 4px;color:#bf94ff;font-size:12px}.info-content p,.info-content li{font-size:12px;line-height:1.55}.info-content ul{padding-left:20px;margin:5px 0}.settings-list{display:grid;gap:9px;margin:16px 0}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--line);border-radius:7px;background:#202024}.setting-row span{font-size:12px}.setting-row small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.setting-row input{width:18px;height:18px;accent-color:var(--purple);flex:none}.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}@media(max-width:700px){.top-actions{flex-wrap:wrap}.ticker{height:auto;min-height:42px;padding-top:5px;padding-bottom:5px}}\n
+.files-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.files-heading h3{margin:0}
+</style>
+</head>
+<body>
+<div class="ticker"><span class="live">LIVE CHAT</span><div class="ticker-text"><span id="chatText">@CovenantEnjoyer: Polyester futures looking bullish • @mod_team: dissent detected • SUB ALERT: another month of unquestioning loyalty • @Ethernet: that cable is looking nervous • </span></div><div class="top-actions"><button class="mini" type="button" data-action="info">Info</button><button class="mini" type="button" data-action="settings">Settings</button><button class="mini" type="button" data-action="achievements">Achievements</button><button class="mini" type="button" data-action="prestige" id="prestigeBtn" disabled>Rebirth</button><button class="mini" type="button" data-action="reset">Reset</button></div></div>
+<header class="brand"><h1>DALE <span>CLICKER</span></h1><small>THE POLYESTER ASCENSION · COVENANT ABYSS</small></header>
+<main class="layout">
+  <section class="panel main-panel"><div class="panel-head"><h2>Polyester Operations</h2><span class="eyebrow">CLICK DALE TO PRODUCE</span></div><div class="clickzone" id="clickzone"><button class="portrait" id="dale" type="button" aria-label="Click Dale to produce Polyester"><img id="daleImage" alt="Dale"></button></div><div class="click-hint" id="clickHint">Click Dale and hire generators to earn Polyester Coins.</div><div class="resources"><div class="currency-card"><div class="currency" id="polyester">0</div><div class="currency-label">POLYESTER</div><div class="statline"><span>Production</span><strong id="pps">0 / sec</strong></div><div class="statline"><span>Click yield</span><strong id="clickPower">1</strong></div><div class="statline"><span>Run haul</span><strong id="runEarned">0</strong></div></div><div class="meter-wrap"><div class="meter-label"><span>SALT / RAGE METER</span><strong id="rageLabel">0%</strong></div><div class="meter"><i id="rageBar"></i></div></div><div class="statsgrid"><div class="statbox"><span>Lifetime Polyester</span><strong id="lifetime">0</strong></div><div class="statbox"><span>Covenant Clout</span><strong id="clout">0 CLOUT</strong></div><div class="statbox"><span>Clicks / this run</span><strong id="clicks">0</strong></div><div class="statbox"><span>Global multiplier</span><strong id="multiplier">×1.00</strong></div></div></div></section>
+  <div class="right-column"><section class="panel"><div class="panel-head"><h2>Polyester Generators & Tech</h2><span class="eyebrow">BUILD YOUR EMPIRE</span></div><div class="shop-tabs"><button class="tab active" type="button" data-tab="units">Generators</button><button class="tab" type="button" data-tab="upgrades">Upgrades</button><button class="tab" type="button" data-tab="eras">Eras</button></div><div class="shop-content" id="shop"></div><div class="era-content" id="eraContent" hidden><div class="panel-head"><h2>Dale's Evolution</h2><span class="eyebrow" id="eraCounter">ERA 1 / 7</span></div><div class="evolution" id="evolution"><span class="era-tag" id="eraTag">BASE FORM</span><div class="hero" id="hero"><img id="heroImage" alt="Dale evolution"></div><div class="era-name" id="eraName">Lancaster Apartment Dale</div><div class="era-desc" id="eraDesc"></div></div><div class="milestones"><div class="workers-title"><span>Polyester extraction crew</span><span id="workerTotal">0 workers</span></div><div class="worker-stage" id="workerStage"><span class="empty-workers">Your empire awaits its first employee.</span></div><div class="workers-title"><span>Era milestones</span><span>Run haul</span></div><div class="meter"><i id="eraBar" style="background:linear-gradient(90deg,#9146ff,#53fcff)"></i></div><div class="statline"><span id="nextEra">Next: Polyester Suit Dale</span><strong id="eraGoal">1.50K</strong></div></div><div class="wide-panel"><div class="files-heading"><h3>Dale Files</h3><button class="mini" type="button" data-action="dale-files">OPEN FILES</button></div><div class="prestige-copy">Covenant Abyss subject records and classified-ish lore.</div></div></div></section></div>
+</main>
+<div class="footer">A completely fictional, satirical clicker game. Polyester is not legal tender (yet). Progress saves locally in this browser.</div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div><div class="lightning" id="lightning"></div>
+<div class="modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h2 id="modalTitle">Save data</h2><p id="modalHelp">Copy this string somewhere safe.</p><textarea id="saveText" spellcheck="false"></textarea><div class="modal-actions"><button class="button" type="button" data-action="close-modal">Close</button><button class="button" type="button" data-action="confirm-modal" id="modalConfirm">Copy save</button></div></div></div>
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="modal-card info-content"><h2 id="infoTitle">How to play Dale Clicker</h2><p>Build a Polyester empire, evolve through eras, and collect Covenant Clout.</p><h3>Make Polyester</h3><ul><li>Click Dale to earn Polyester. Your click yield grows with eras, upgrades, and temporary boosts.</li><li>Hire generators in the shop to produce Polyester automatically. Buy upgrades with Polyester for stronger generators and clicks.</li><li>Your era is based on Polyester earned this run. Reach each milestone to unlock the next form and more tech.</li></ul><h3>Rage, events & boosts</h3><ul><li>Clicks fill the Salt / Rage meter. At 100%, God Mode gives 3× production and click yield for 12 seconds.</li><li>Click Dale Coin for bonus Polyester and 2× generator production for 9 seconds. Julio swarms around Dale: click him within 3 seconds to stop him, or he steals Polyester and halves production and click yield for 10 seconds.</li><li>The rare Doomsdale clock appears only in the Doomsdale era. Clicking it gives a 10× boost to clicks and production for 5 seconds.</li></ul><h3>Start a New Arc</h3><p>At 250 Million Polyester earned in one run, New Arc resets your run and awards Covenant Clout. Each Clout adds 7% global production; Clout perks can be purchased below the New Arc panel.</p><h3>Progress & saves</h3><p>Progress saves in this browser automatically. Use Export and Import to back up or move a save. Offline production is granted when you return.</p><div class="modal-actions"><button class="button" type="button" data-action="close-info">Got it</button></div></div></div>
+<div class="modal" id="daleFilesModal" role="dialog" aria-modal="true" aria-labelledby="daleFilesTitle"><div class="modal-card info-content"><h2 id="daleFilesTitle">Dale Files</h2><p class="eyebrow">COVENANT ABYSS · CLASSIFIED-ish</p><div id="daleFileLore"></div><h3>File note</h3><p>All characters and events are fictional satire. Any resemblance to actual people, organizations, or polyester-based financial instruments is purely coincidental.</p><div class="modal-actions"><button class="button" type="button" data-action="close-files">Close files</button></div></div></div>
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-card"><h2 id="settingsTitle">Settings</h2><p>Adjust effects and event activity. Your choices are saved with your progress.</p><div class="settings-list"><label class="setting-row"><span>Click sound<small>Play a short sound when Dale is clicked.</small></span><input id="soundSetting" type="checkbox"></label><label class="setting-row"><span>Floating events<small>Allow bonus events, including the rare Doomsdale clock.</small></span><input id="eventsSetting" type="checkbox"></label><label class="setting-row"><span>Reduced motion<small>Reduce animation and motion effects.</small></span><input id="motionSetting" type="checkbox"></label></div><div class="modal-actions"><button class="button" type="button" data-action="close-settings">Done</button></div></div></div>
+<div class="modal" id="achievementsModal" role="dialog" aria-modal="true" aria-labelledby="achievementsTitle"><div class="modal-card"><h2 id="achievementsTitle">Covenant Achievements <span class="eyebrow" id="achievementCount"></span></h2><div class="achievement-grid" id="achievements"></div><div class="modal-actions"><button class="button" type="button" data-action="close-achievements">Done</button></div></div></div>
+<div class="modal" id="rebirthModal" role="dialog" aria-modal="true" aria-labelledby="rebirthTitle"><div class="modal-card"><h2 id="rebirthTitle">New Era / Ban Evasion</h2><p>Reset this run to earn Covenant Clout. Each Clout permanently adds 7% global production.</p><div class="statline"><span>Potential Clout this run</span><strong id="modalPotentialClout">0 CLOUT</strong></div><div class="statline"><span>Your Covenant Clout</span><strong id="modalClout">0 CLOUT</strong></div><div class="perk-row" id="modalPerkRow"></div><div class="modal-actions"><button class="button" type="button" data-action="close-rebirth">Close</button><button class="button" type="button" data-action="confirm-rebirth" id="confirmRebirthBtn" disabled>Start New Arc</button></div></div></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const format=value=>{let n=Math.max(0,Number(value)||0);if(n<1000)return Math.floor(n).toLocaleString();const names=['K','Million','Billion','Trillion','Quadrillion','Quintillion','Sextillion','Septillion'];let i=-1;while(n>=1000&&i<names.length-1){n/=1000;i++}return `${n.toFixed(n<10?2:n<100?1:0)} ${names[i]}`};
+const UNIT_GROWTH=1.19;
+const PRESTIGE_THRESHOLD=250e6;
+const units=[
+  {name:'Tier 3 Sub',icon:'💸',base:35,rate:.12,desc:'Blindly donates Polyester every second. Loyalty not included.'},
+  {name:'Overworked Chat Mod',icon:'🛡️',base:240,rate:.75,desc:'Deletes dissent; the remaining pixels crystallize into Polyester.'},
+  {name:'Ethernet Cord Puller',icon:'🔌',base:1600,rate:4.2,desc:'Disconnects right before taking an L. A strategic retreat.'},
+  {name:'Fast-Fashion Sweatshop',icon:'🧵',base:11000,rate:23,desc:'Mass-produces synthetic 100% Polyester blends.'},
+  {name:'Burner Account Army',icon:'👥',base:82000,rate:130,desc:'Spams alts in the comments to farm engagement.'},
+  {name:'Covenant Echo Chamber',icon:'📣',base:640000,rate:760,desc:'Amplifies delusions until they achieve physical form.'},
+  {name:'Ban-Hammer Orbital Laser',icon:'🔨',base:5200000,rate:4900,desc:'Vaporizes trolls from orbit and refines the fallout.'},
+  {name:'Multiverse Salt Reactor',icon:'⚡',base:45000000,rate:34000,desc:'Converts sodium and rage into Polyester.'}
+];
+const eras=[
+  {name:'Lancaster Apartment Dale',tag:'BASE FORM',desc:'A folding chair, a webcam, and a suspicious quantity of synthetic fabric.',goal:0,image:'https://m.media-amazon.com/images/M/MV5BZmQ1MTY1ZjktOGFjYy00Y2Y2LWFlNTUtNWIyODQ3MGExNGQ2XkEyXkFqcGc@._V1_.jpg',emoji:'🧔',position:'50% 16%'},
+  {name:'Polyester Suit Dale',tag:'THE DRIP AWAKENS',desc:'The fit is 100% synthetic. The confidence is 1000% unverified.',goal:1500,image:'https://cdn.streamelements.com/uploads/f7726c4e-4ca8-466c-aa7a-428bc566a6d2.jpg',emoji:'🕴️'},
+  {name:'Street Fighter Rage-Quit Dale',tag:'ETHERNET DETACHED',desc:'On the verge of an L, the cord exits before the player does.',goal:45000,image:'https://i.ytimg.com/vi/oo_lE7z9RIs/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AH-CYAC0AWKAgwIABABGFIgRChlMA8=&rs=AOn4CLDxkVBPNcDRZm5SV8KQP8Ur8xpVHQ',emoji:'😡'},
+  {name:'Section 8 Landlord Dale',tag:'PASSIVE INCOME ARC',desc:'Collects rent in yards. The tenants have been muted.',goal:750000,image:'https://i.ytimg.com/vi/Xbqa8G54WEk/maxresdefault.jpg',emoji:'🏠'},
+  {name:'Gym Bro Dale',tag:'GAINS UNLOCKED',desc:'An aura so powerful it has its own gym membership.',goal:12000000,image:'https://i.ytimg.com/vi/h4OtjAJxjVg/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDC43E8ry4hICQE--SeJYiMh5gZjw',emoji:'💪'},
+  {name:'Lightning Eye Ascended Dale',tag:'YOU SHOULD…',desc:'Floating through a thunderstorm. The weather has been timed out.',goal:250000000,image:'https://i.ytimg.com/vi/N0ss1DtbpoI/mqdefault.jpg',emoji:'🌩️'},
+  {name:'Doomsdale',tag:'DOOMSDAY ASCENSION',desc:"The clock strikes Polyester o'clock. All timelines are now Doomsdale.",goal:5000000000,image:'https://i.ytimg.com/vi/SXWdYvguq1Y/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBg0KbJ8_gGME8nMsFv6OVZUrWguQ',emoji:'🌌'}
+];
+const daleFileLore=[
+  {heading:'Lancaster Apartment Dale · The First Thread',paragraphs:['The radiator knocks all night, the ring light flickers, and I can hear my neighbors through the wall. This is my whole studio: one folding chair, one camera, and a shirt I bought because the tag said it would not wrinkle.','I record anyway. Every yard of polyester feels like proof that this cramped apartment is a starting point, not a destination. Someday I will look back at this room from somewhere with better Wi-Fi.']},
+  {heading:'Polyester Suit Dale · Dressed for the Empire',paragraphs:['I walk into the room and the suit arrives half a second before I do. It is shiny, it is synthetic, and it has pockets deep enough for a business plan I have not written yet.','They ask what the empire does. I straighten my lapel and say, "Polyester." The meeting ends with a handshake, three new subscribers, and absolutely no clarification.']},
+  {heading:'Street Fighter Rage-Quit Dale · Connection Lost',paragraphs:['Round three. Their health bar is nearly empty. My connection suddenly has other plans. The Ethernet cable is in my hand, the match is gone, and the replay conveniently stops before the part where I lose.','I call it a strategic disconnect. The chat calls it a rage quit. Either way, I am already queuing for the next match—this time on a network I personally inspected.']},
+  {heading:'Section 8 Landlord Dale · Rent Is Due',paragraphs:['I used to count views. Now I count doors, leases, and how many times a tenant has typed "the sink is making that noise again." The rent arrives on schedule; the maintenance requests arrive with lore.','From the office window, the whole building looks like a spreadsheet with balconies. I tell myself I am providing stability. The tenants tell the group chat I should fix the stairwell light.']},
+  {heading:'Gym Bro Dale · Synthetic Gains',paragraphs:['The alarm rings at 5 a.m. I hit snooze at 5:01, then tell the mirror I am practicing recovery. By 5:30 I am under a barbell, wearing polyester that wicks sweat and catches every overhead light.','My notebook says "progressive overload." My water bottle says "brand partnership." I do not know which one is working harder, but both come to the gym with me.']},
+  {heading:'Lightning Eye Ascended Dale · Storm Mode',paragraphs:['The storm does not pass over me; it circles. One eye burns blue, the clouds answer when I speak, and every distant flash sounds like a notification from a timeline I have not conquered yet.','I used to argue with the chat. Now thunder does it for me. From this height, the whole world looks small—except the comment section, which somehow still wants a reply.']},
+  {heading:'Doomsdale · Last Thread in the Multiverse',paragraphs:['At the end of time, I found a clock with no hands and a reflection that was me in every possible outfit. Every timeline had reached the same conclusion: polyester was inevitable.','The final countdown stopped. Nothing exploded. The multiverse simply refreshed, and every universe loaded my face. There is no next chapter to prepare for—only an infinite audience and one last thread.']}
+];
+const upgrades=[
+  {id:'sheen',name:'100% Synthetic Sheen',icon:'✨',coinCost:10000,desc:'Fast-Fashion Sweatshop produces 1.8× Polyester.',unlock:s=>s.units[3]>0,effect:'Hire a Fast-Fashion Sweatshop.'},
+  {id:'gtab',name:'GTAB (Get That Ass Banned)',icon:'🔨',coinCost:25000,desc:'Chat Mods and Ban-Hammer Lasers produce 1.8×.',unlock:s=>s.units[1]>0||s.units[6]>0,effect:'Hire a Chat Mod or Ban-Hammer Laser.'},
+  {id:'frame',name:'Frame-1 Rage Quit',icon:'⚡',coinCost:2500,desc:'Ethernet Pullers produce 1.8× and clicks gain 1.75×.',unlock:s=>s.units[2]>0,effect:'Hire an Ethernet Cord Puller.'},
+  {id:'ring',name:'Ring Light Illumination',icon:'💡',coinCost:50000,desc:'All generators produce 1.6× Polyester.',unlock:s=>eraIndex()>=1,effect:'Reach Polyester Suit Dale.'},
+  {id:'bottle',name:'Filtered Water Bottle',icon:'💧',coinCost:500000,desc:'Clicking gains an extra 3% of Polyester/sec.',unlock:s=>eraIndex()>=3,effect:'Reach Section 8 Landlord Dale.'},
+  {id:'algo',name:'Algorithmic Echo',icon:'📡',coinCost:2500000,desc:'All generators produce 1.6× Polyester.',unlock:s=>eraIndex()>=4,effect:'Reach Gym Bro Dale.'},
+  {id:'silk',name:'Covenant Silk Lining',icon:'🧥',coinCost:10000000,desc:'Clicks gain 8% of Polyester/sec; all units produce 1.6×.',unlock:s=>eraIndex()>=5,effect:'Reach Lightning Eye Ascended Dale.'}
+];
+const achievementDefs=[
+  ['first','🖱️','First Ban','Click Dale once.',s=>s.clicks>=1],
+  ['ten','🧂','Salty Start','Click 100 times.',s=>s.clicks>=100],
+  ['thousand','🏆','Touch Grass','Click 1,000 times.',s=>s.clicks>=1000],
+  ['sub','💸','Parasocial Investor','Hire your first Tier 3 Sub.',s=>s.units[0]>=1],
+  ['crew','👥','On Payroll','Own 10 generators.',s=>s.units.reduce((a,b)=>a+b,0)>=10],
+  ['mod','🛡️','First Timeout','Hire a Chat Mod.',s=>s.units[1]>=1],
+  ['cord','🔌','Unplugged','Hire an Ethernet Cord Puller.',s=>s.units[2]>=1],
+  ['drip','👔','Drip Check','Reach Polyester Suit Dale.',s=>eraIndex()>=1],
+  ['rage','⚡','Covenant Power','Trigger God Mode.',s=>s.godModes>=1],
+  ['event','🔨','Mod Abuse','Click a floating event.',s=>s.events>=1],
+  ['julio','⚔️','Rival Check','Stop Julio during his rival encounter.',s=>s.julioStops>=1],
+  ['yard','🧵','One Bolt Down','Earn 10,000 Polyester in one run.',s=>s.runEarned>=10000],
+  ['million','💯','100 Million Yards','Earn 100 Million in one run.',s=>s.runEarned>=1e8],
+  ['rent','🏠','Landlord Arc','Reach Section 8 Landlord Dale.',s=>eraIndex()>=3],
+  ['ascend','🌩️','You Should…','Reach Lightning Eye Dale.',s=>eraIndex()>=5],
+  ['cosmic','🌌','Doomsday Dale','Reach Doomsdale.',s=>eraIndex()>=6],
+  ['prestige','🔄','New Arc','Prestige once.',s=>s.prestiges>=1],
+  ['tech','🧠','Patch Notes','Buy an upgrade.',s=>Object.values(s.upgrades).some(Boolean)],
+  ['clout','👑','Clout Chaser','Earn 10 Covenant Clout.',s=>s.clout>=10]
+];
+const perks=[
+  {id:'legacy',label:'Legacy Clout (+20% / rank)',cost:2,max:5},
+  {id:'production',label:'1.75× Crew Output',cost:6,max:1}
+];
+const defaultState=()=>({poly:0,runEarned:0,lifetime:0,clout:0,units:Array(8).fill(0),upgrades:{},clicks:0,rage:0,godUntil:0,godModes:0,events:0,julioStops:0,eventFrenzyUntil:0,eventDebuffUntil:0,doomsdaleUntil:0,prestiges:0,perks:{},achievements:{},settings:{sound:true,events:true,reducedMotion:false},last:Date.now()});
+let state=defaultState(),activeTab='units',shopKey='',audioContext=null,eventTimeout=0,lastEra=-1,modalMode='export';
+function normalizeState(raw){
+  const base=defaultState();
+  const loaded={...base,...raw};
+  loaded.units=Array.from({length:8},(_,i)=>Math.max(0,Math.floor(Number(raw.units?.[i])||0)));
+  delete loaded.gems;
+  loaded.upgrades=raw.upgrades&&typeof raw.upgrades==='object'?raw.upgrades:{};
+  loaded.perks=raw.perks&&typeof raw.perks==='object'?raw.perks:{};
+  loaded.achievements=raw.achievements&&typeof raw.achievements==='object'?raw.achievements:{};
+  for(const key of ['poly','runEarned','lifetime','clout','clicks','rage','godUntil','godModes','events','julioStops','eventFrenzyUntil','eventDebuffUntil','doomsdaleUntil','prestiges']){
+    if(!Number.isFinite(Number(loaded[key]))||Number(loaded[key])<0)loaded[key]=0;
+  }
+  return loaded;
+}
+function eraIndex(){ let index=0; for(let i=0;i<eras.length;i++)if(state.runEarned>=eras[i].goal)index=i; return index; }
+function globalMultiplier(){ return (1+state.clout*.07)*(1+(Number(state.perks.legacy)||0)*.20)*(Date.now()<state.godUntil?3:1); }
+function doomsdaleMultiplier(){ return Date.now()<state.doomsdaleUntil?10:1; }
+function unitMultiplier(index){
+  let multiplier=1;
+  if(state.upgrades.sheen&&index===3)multiplier*=1.8;
+  if(state.upgrades.gtab&&(index===1||index===6))multiplier*=1.8;
+  if(state.upgrades.frame&&index===2)multiplier*=1.8;
+  const globalTierCount=[state.upgrades.ring,state.upgrades.algo,state.upgrades.silk].filter(Boolean).length;
+  if(globalTierCount)multiplier*=1.6**globalTierCount;
+  if(state.perks.production)multiplier*=1.75;
+  return multiplier;
+}
+function production(){ const base=units.reduce((sum,unit,i)=>sum+unit.rate*state.units[i]*unitMultiplier(i),0); return base*globalMultiplier()*(Date.now()<state.eventFrenzyUntil?2:1)*(Date.now()<state.eventDebuffUntil?.5:1)*doomsdaleMultiplier(); }
+function clickYield(){ let value=(1+eraIndex()*.75)*(state.upgrades.frame?1.75:1)*globalMultiplier()*doomsdaleMultiplier(); if(state.upgrades.bottle)value+=production()*.03; if(state.upgrades.silk)value+=production()*.08; return value*(Date.now()<state.eventDebuffUntil?.5:1); }
+function unitCost(index){ return Math.ceil(units[index].base*UNIT_GROWTH**state.units[index]); }
+function potentialClout(){ return state.runEarned>=PRESTIGE_THRESHOLD?Math.floor(Math.cbrt(state.runEarned/PRESTIGE_THRESHOLD)):0; }
+function earn(amount){ if(!Number.isFinite(amount)||amount<=0)return; state.poly+=amount; state.runEarned+=amount; state.lifetime+=amount; }
+function toast(title,message){ const element=document.createElement('div'); element.className='toast'; const strong=document.createElement('strong'); strong.textContent=title; element.append(strong,document.createTextNode(` · ${message}`)); $('toastStack').append(element); setTimeout(()=>element.remove(),3800); }
+function sendChat(message,subscription=false){ const chat=$('chatText'); const user=subscription?'SUB ALERT':`@${['ModBot','PolyesterOracle','CovenantEnjoyer','CordWatcher','ChatGoblin'][Math.random()*5|0]}`; chat.textContent=`${user}: ${message} • ${chat.textContent}`.slice(0,1800); }
+function save(){ try{ state.last=Date.now(); localStorage.setItem('daleClickerSave',JSON.stringify(state)); }catch(error){} }
+function load(){
+  try{
+    const raw=localStorage.getItem('daleClickerSave');
+    if(!raw)return;
+    const parsed=JSON.parse(raw);
+    state=normalizeState(parsed);
+    const elapsed=Math.min(8*3600,Math.max(0,(Date.now()-(Number(parsed.last)||Date.now()))/1000));
+    if(elapsed>1){
+      const gain=production()*elapsed*.65;
+      if(gain>0){ earn(gain); toast('OFFLINE HAUL',`Your crew produced ${format(gain)} Polyester while you were away.`); }
+    }
+  }catch(error){ state=defaultState(); toast('SAVE RESET','The save data could not be read.'); }
+}
+function sound(){ if(!state.settings.sound)return; try{ audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)(); const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(); oscillator.type='triangle'; oscillator.frequency.setValueAtTime(160,audioContext.currentTime); oscillator.frequency.exponentialRampToValueAtTime(70,audioContext.currentTime+.09); gain.gain.setValueAtTime(.07,audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12); oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime+.13); }catch(error){} }
+function pop(text,x,y){ const element=document.createElement('div'); element.className='float'; element.textContent=text; element.style.left=`${x}px`; element.style.top=`${y}px`; $('clickzone').append(element); setTimeout(()=>element.remove(),950); }
+function clickDale(event){
+  const amount=clickYield();
+  earn(amount);
+  state.clicks++;
+  state.rage=Math.min(100,state.rage+(Date.now()<state.godUntil?2:5));
+  const bounds=$('clickzone').getBoundingClientRect();
+  const x=event&&event.clientX?event.clientX-bounds.left:bounds.width/2;
+  const y=event&&event.clientY?event.clientY-bounds.top:bounds.height/2;
+  pop(`+${format(amount)}`,Math.max(8,x-15),Math.max(8,y-15));
+  const portrait=$('dale');
+  portrait.classList.remove('hit'); void portrait.offsetWidth; portrait.classList.add('hit');
+  sound();
+  if(state.rage>=100&&Date.now()>=state.godUntil){
+    state.rage=0; state.godUntil=Date.now()+12000; state.godModes++;
+    $('lightning').classList.remove('flash'); void $('lightning').offsetWidth; $('lightning').classList.add('flash');
+    document.body.classList.add('shake'); setTimeout(()=>document.body.classList.remove('shake'),450);
+    toast('LOW TIER GOD MODE','3× production for 12 seconds.');
+    sendChat('LIGHTNING DETECTED — 3× POLYESTER OVERDRIVE',true);
+  }
+  checkAchievements(); render();
+}
+function setPortrait(button,img,era){ button.dataset.emoji=era.emoji; img.style.objectPosition=era.position||'50% 18%'; img.onload=()=>{delete button.dataset.emoji}; img.onerror=()=>{button.dataset.emoji=era.emoji}; if(img.src!==era.image)img.src=era.image; if(img.complete&&img.naturalWidth>0)delete button.dataset.emoji; }
+function spawnEvent(){
+  clearTimeout(eventTimeout); eventTimeout=0;
+  if(!state.settings.events)return;
+  const isDoomsdaleClock=eraIndex()===eras.length-1&&Math.random()<.04;
+  const eventType=isDoomsdaleClock?'clock':Math.random()<.5?'daleCoin':'julio';
+  const eventData={
+    clock:{emoji:'🕛',image:'https://cdn-v2.meme.com/memes/doomsdale/doomsdale-doomsdale-countdown-cover.webp'},
+    daleCoin:{emoji:'🪙',image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWvrS4NXgbNA-k9CH-zNZVBcw1qK3GtqYKUbVw4JCSDyxr_fW23u_keKY:https://i.ytimg.com/vi/cqCznTpMDI4/hqdefault.jpg&s=10'},
+    julio:{emoji:'👤',image:'https://i.ytimg.com/vi/2gPcuJf7Cmw/maxresdefault.jpg'}
+  };
+  const icon=eventData[eventType];
+  if(eventType==='julio'){
+    sendChat('JULIO HAS ENTERED THE ARENA — rival encounter active.');
+    if(Math.random()<.04)sendChat('SHE WAS 17, DALE??');
+  }
+  const el=document.createElement('button');
+  el.type='button'; el.className=`event${eventType==='julio'?' julio':''}`;
+  el.setAttribute('aria-label',eventType==='clock'?'Rare Doomsdale clock: 10× boost for 5 seconds':eventType==='daleCoin'?'Dale Coin: bonus Polyester and 2× production':'Julio: steals Polyester and halves production and click yield');
+  const image=document.createElement('img'); image.src=icon.image; image.alt=''; image.onerror=()=>{el.textContent=icon.emoji}; el.append(image);
+  el.onclick=()=>{
+    state.events++;
+    if(eventType==='julio'){
+      state.julioStops++;
+      toast('JULIO STOPPED','You clicked Julio before it could steal Polyester.');
+      sendChat('Julio got shut down before he could steal the Polyester.');
+    }else{
+      const bonus=Math.max(12,production()*5+clickYield()*4);
+      earn(bonus);
+      if(eventType==='clock'){
+        state.doomsdaleUntil=Date.now()+5000;
+        toast('DOOMSDale CLOCK',`+${format(bonus)} Polyester and 10× clicks + production for 5 seconds!`);
+      }else{
+        state.eventFrenzyUntil=Date.now()+9000;
+        toast('DALE COIN',`+${format(bonus)} Polyester and 2× crew speed for 9 seconds.`);
+      }
+      pop(`+${format(bonus)}`,el.offsetLeft+16,el.offsetTop-10);
+    }
+    el.remove(); checkAchievements(); render();
+  };
+  $('clickzone').append(el);
+  setTimeout(()=>{
+    if(!el.isConnected)return;
+    if(eventType==='julio'){
+      const stolen=Math.min(state.poly,Math.max(1,Math.floor(state.poly*.2)));
+      state.poly-=stolen;
+      state.eventDebuffUntil=Date.now()+10000;
+      toast('JULIO GOT AWAY',`Stole ${format(stolen)} Polyester! Production and click yield halved for 10 seconds.`);
+      if(stolen>0)pop(`−${format(stolen)}`,el.offsetLeft+16,el.offsetTop-10);
+      render();
+    }
+    el.remove();
+  },3000);
+  eventTimeout=setTimeout(spawnEvent,45000+Math.random()*35000);
+}
+function buyUnit(index){ const cost=unitCost(index); if(state.poly<cost)return; state.poly-=cost; state.units[index]++; sendChat(`hired ${units[index].name} (${state.units[index]} total)`); checkAchievements(); render(); save(); }
+function buyUpgrade(upgrade){ if(state.upgrades[upgrade.id]||!upgrade.unlock(state)||state.poly<upgrade.coinCost)return; state.poly-=upgrade.coinCost; state.upgrades[upgrade.id]=true; toast('UPGRADE ONLINE',upgrade.name); checkAchievements(); render(); save(); }
+function buyPerk(perk){ const rank=Number(state.perks[perk.id])||0; if(rank>=perk.max||state.clout<perk.cost)return; state.clout-=perk.cost; state.perks[perk.id]=rank+1; render(); save(); }
+function prestige(){
+  const gain=potentialClout();
+  if(gain<=0)return;
+  state.clout+=gain; state.prestiges++; state.poly=0; state.runEarned=0; state.units=Array(8).fill(0); state.upgrades={}; state.clicks=0; state.rage=0; state.godUntil=0; state.eventFrenzyUntil=0; state.eventDebuffUntil=0; state.doomsdaleUntil=0; lastEra=-1;
+  toast('NEW ARC STARTED',`Earned +${gain} Covenant Clout.`);
+  checkAchievements(); render(); save();
+}
+function checkAchievements(){ for(const [id,icon,name,,test] of achievementDefs){ if(!state.achievements[id]&&test(state)){ state.achievements[id]=true; toast('ACHIEVEMENT',`${icon} ${name}`); } } }
+function renderShop(){
+  const nextKey=activeTab+':'+state.units.join(',')+':'+Object.keys(state.upgrades).filter(k=>state.upgrades[k]).join(',')+':'+Math.floor(state.poly/10);
+  const shop=$('shop');
+  if(shopKey!==nextKey){
+    shopKey=nextKey; shop.innerHTML='';
+    if(activeTab==='units'){
+      units.forEach((unit,i)=>{
+        const cost=unitCost(i);
+        const card=document.createElement('div'); card.className='item';
+        card.innerHTML=`<div class="item-top"><span class="item-icon">${unit.icon}</span><span class="item-title">${unit.name}</span><span class="item-owned">×${state.units[i]}</span></div><div class="item-desc">${unit.desc}</div><div class="item-bottom"><span class="item-cost">${format(cost)} Polyester</span><button class="buy" type="button" data-buy-unit="${i}">Hire</button></div>`;
+        shop.append(card);
+      });
+    }else if(activeTab==='upgrades'){
+      upgrades.forEach(upgrade=>{
+        const owned=Boolean(state.upgrades[upgrade.id]); const unlocked=owned||upgrade.unlock(state);
+        const card=document.createElement('div'); card.className='item'+(unlocked?'':' locked');
+        card.innerHTML=`<div class="item-top"><span class="item-icon">${upgrade.icon}</span><span class="item-title">${upgrade.name}</span><span class="item-owned">${owned?'ACTIVE':unlocked?'':'LOCKED'}</span></div><div class="item-desc">${unlocked?upgrade.desc:'Unlock requirement: '+upgrade.effect}</div><div class="item-bottom"><span class="item-cost">${owned?'Owned':`${format(upgrade.coinCost)} Polyester`}</span><button class="buy" type="button" data-buy-upgrade="${upgrade.id}">${owned?'Owned':'Buy'}</button></div>`;
+        shop.append(card);
+      });
+    }
+  }
+  shop.hidden=activeTab==='eras';
+  $('eraContent').hidden=activeTab!=='eras';
+  if(activeTab==='units'){
+    shop.querySelectorAll('[data-buy-unit]').forEach(btn=>{ const i=Number(btn.dataset.buyUnit); btn.disabled=state.poly<unitCost(i); });
+  }else if(activeTab==='upgrades'){
+    shop.querySelectorAll('[data-buy-upgrade]').forEach(btn=>{ const upgrade=upgrades.find(u=>u.id===btn.dataset.buyUpgrade); const owned=Boolean(state.upgrades[upgrade.id]); btn.disabled=owned||!upgrade.unlock(state)||state.poly<upgrade.coinCost; });
+  }
+}
+function renderDaleFiles(){
+  const lore=daleFileLore[eraIndex()];
+  const container=$('daleFileLore');
+  container.replaceChildren();
+  const heading=document.createElement('h3');
+  heading.textContent=lore.heading;
+  container.append(heading);
+  lore.paragraphs.forEach(text=>{
+    const paragraph=document.createElement('p');
+    paragraph.textContent=text;
+    container.append(paragraph);
+  });
+}
+function renderWorkers(){
+  const total=state.units.reduce((a,b)=>a+b,0);
+  $('workerTotal').textContent=`${total} worker${total===1?'':'s'}`;
+  const stage=$('workerStage'); stage.innerHTML='';
+  if(!total){ stage.innerHTML='<span class="empty-workers">Your empire awaits its first employee.</span>'; return; }
+  units.forEach((unit,i)=>{ const count=Math.min(state.units[i],6); for(let n=0;n<count;n++){ const span=document.createElement('span'); span.className='worker'; span.textContent=unit.icon; stage.append(span); } });
+  if(total>48){ const more=document.createElement('span'); more.className='worker-count'; more.textContent=`+${total-48} more`; stage.append(more); }
+}
+function renderAchievements(){
+  const grid=$('achievements'); grid.innerHTML=''; let unlockedCount=0;
+  for(const [id,icon,name,desc] of achievementDefs){ const unlocked=Boolean(state.achievements[id]); if(unlocked)unlockedCount++; const card=document.createElement('div'); card.className='achievement'+(unlocked?' unlocked':''); card.title=`${name}: ${desc}`; card.innerHTML=`<span>${icon}</span><small>${name}</small>`; grid.append(card); }
+  $('achievementCount').textContent=`${unlockedCount} / ${achievementDefs.length}`;
+}
+function renderPerks(){
+  for(const row of [$('modalPerkRow')]){
+    row.innerHTML='';
+    for(const perk of perks){ const rank=Number(state.perks[perk.id])||0; const maxed=rank>=perk.max; const btn=document.createElement('button'); btn.type='button'; btn.className='perk'; btn.disabled=maxed||state.clout<perk.cost; btn.textContent=maxed?`${perk.label} (MAX)`:`${perk.label} · ${perk.cost} CLOUT`; btn.onclick=()=>buyPerk(perk); row.append(btn); }
+  }
+}
+function render(){
+  const eraIdx=eraIndex(); const era=eras[eraIdx]; const next=eras[eraIdx+1]; const pps=production(); const god=Date.now()<state.godUntil;
+  document.body.classList.toggle('god-mode',god);
+  $('polyester').textContent=format(state.poly); $('pps').textContent=`${format(pps)} / sec`; $('clickPower').textContent=format(clickYield()); $('runEarned').textContent=format(state.runEarned);
+  $('rageLabel').textContent=god?'GOD MODE':`${Math.floor(state.rage)}%`; $('rageBar').style.width=`${god?100:state.rage}%`;
+  $('lifetime').textContent=format(state.lifetime); $('clout').textContent=`${state.clout} CLOUT`; $('clicks').textContent=state.clicks.toLocaleString(); $('multiplier').textContent=`×${globalMultiplier().toFixed(2)}`;
+  $('eraCounter').textContent=`ERA ${eraIdx+1} / ${eras.length}`; $('eraTag').textContent=era.tag; $('eraName').textContent=era.name; $('eraDesc').textContent=era.desc;
+  setPortrait($('dale'),$('daleImage'),era); setPortrait($('hero'),$('heroImage'),era);
+  if(lastEra!==eraIdx){ if(lastEra!==-1){ toast('ERA ASCENSION',era.name); sendChat(`ascended to ${era.name}`,true); } lastEra=eraIdx; renderWorkers(); }
+  if(next){
+    const span=Math.max(1,next.goal-era.goal);
+    const pct=Math.max(0,Math.min(100,(state.runEarned-era.goal)/span*100));
+    $('eraBar').style.width=`${pct}%`; $('nextEra').textContent=`Next: ${next.name}`; $('eraGoal').textContent=format(next.goal);
+  }else{ $('eraBar').style.width='100%'; $('nextEra').textContent='Maximum Era Reached'; $('eraGoal').textContent='MAX'; }
+  const pot=potentialClout(); $('prestigeBtn').disabled=false;
+  $('modalPotentialClout').textContent=`${pot} CLOUT`; $('modalClout').textContent=`${state.clout} CLOUT`; $('confirmRebirthBtn').disabled=pot<=0;
+  renderShop(); renderAchievements(); renderPerks();
+}
+function applySettings(){
+  $('soundSetting').checked=Boolean(state.settings.sound);
+  $('eventsSetting').checked=Boolean(state.settings.events);
+  $('motionSetting').checked=Boolean(state.settings.reducedMotion);
+  document.body.classList.toggle('reduced-motion',Boolean(state.settings.reducedMotion));
+  if(!state.settings.events){ clearTimeout(eventTimeout); eventTimeout=0; $('clickzone').querySelectorAll('.event').forEach(event=>event.remove()); }
+  else if(!eventTimeout)eventTimeout=setTimeout(spawnEvent,20000);
+}
+function applySettings(){
+  $('soundSetting').checked=Boolean(state.settings.sound);
+  $('eventsSetting').checked=Boolean(state.settings.events);
+  $('motionSetting').checked=Boolean(state.settings.reducedMotion);
+  document.body.classList.toggle('reduced-motion',Boolean(state.settings.reducedMotion));
+  if(!state.settings.events){ clearTimeout(eventTimeout); eventTimeout=0; $('clickzone').querySelectorAll('.event').forEach(event=>event.remove()); }
+  else if(!eventTimeout)eventTimeout=setTimeout(spawnEvent,20000);
+}
+function openModal(mode){ modalMode=mode; $('saveModal').classList.add('open'); if(mode==='export'){ $('modalTitle').textContent='Export save'; $('modalHelp').textContent='Copy this string somewhere safe.'; $('saveText').readOnly=true; $('saveText').value=btoa(unescape(encodeURIComponent(JSON.stringify(state)))); $('modalConfirm').textContent='Copy save'; }else{ $('modalTitle').textContent='Import save'; $('modalHelp').textContent='Paste a previously exported save string.'; $('saveText').readOnly=false; $('saveText').value=''; $('modalConfirm').textContent='Load save'; } }
+function closeModal(){ $('saveModal').classList.remove('open'); }
+$('dale').addEventListener('click',clickDale);
+document.querySelector('[data-action="info"]').addEventListener('click',()=>$('infoModal').classList.add('open'));
+document.querySelector('[data-action="dale-files"]').addEventListener('click',()=>{ renderDaleFiles(); $('daleFilesModal').classList.add('open'); });
+document.querySelector('[data-action="close-files"]').addEventListener('click',()=>$('daleFilesModal').classList.remove('open'));
+document.querySelector('[data-action="settings"]').addEventListener('click',()=>$('settingsModal').classList.add('open'));
+document.querySelector('[data-action="achievements"]').addEventListener('click',()=>$('achievementsModal').classList.add('open'));
+document.querySelector('[data-action="close-achievements"]').addEventListener('click',()=>$('achievementsModal').classList.remove('open'));
+document.querySelector('[data-action="close-info"]').addEventListener('click',()=>$('infoModal').classList.remove('open'));
+document.querySelector('[data-action="close-settings"]').addEventListener('click',()=>$('settingsModal').classList.remove('open'));
+[['soundSetting','sound'],['eventsSetting','events'],['motionSetting','reducedMotion']].forEach(([id,key])=>$(id).addEventListener('change',event=>{ state.settings[key]=event.target.checked; applySettings(); save(); }));
+document.querySelectorAll('.tab').forEach(tab=>{ tab.addEventListener('click',()=>{ activeTab=tab.dataset.tab; document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab)); shopKey=''; renderShop(); }); });
+$('shop').addEventListener('click',event=>{ const unitBtn=event.target.closest('[data-buy-unit]'); if(unitBtn)return buyUnit(Number(unitBtn.dataset.buyUnit)); const upgBtn=event.target.closest('[data-buy-upgrade]'); if(upgBtn)return buyUpgrade(upgrades.find(u=>u.id===upgBtn.dataset.buyUpgrade)); });
+document.querySelector('[data-action="reset"]').addEventListener('click',()=>{ if(!confirm('Reset all Dale Clicker progress?'))return; localStorage.removeItem('daleClickerSave'); state=defaultState(); lastEra=-1; shopKey=''; render(); applySettings(); });
+document.querySelector('[data-action="prestige"]').addEventListener('click',()=>$('rebirthModal').classList.add('open'));
+document.querySelector('[data-action="close-rebirth"]').addEventListener('click',()=>$('rebirthModal').classList.remove('open'));
+document.querySelector('[data-action="confirm-rebirth"]').addEventListener('click',()=>{ prestige(); $('rebirthModal').classList.remove('open'); });
+document.querySelector('[data-action="close-modal"]').addEventListener('click',closeModal);
+$('modalConfirm').addEventListener('click',()=>{
+  if(modalMode==='export'){ navigator.clipboard?.writeText($('saveText').value).catch(()=>{}); toast('COPIED','Save string copied.'); }
+  else{
+    try{ const raw=decodeURIComponent(escape(atob($('saveText').value.trim()))); state=normalizeState(JSON.parse(raw)); lastEra=-1; shopKey=''; save(); render(); applySettings(); closeModal(); toast('LOADED','Save imported.'); }
+    catch(error){ toast('IMPORT FAILED','Invalid save string.'); }
+  }
+});
+load(); render(); applySettings();
+if(state.settings.events&&!eventTimeout)eventTimeout=setTimeout(spawnEvent,20000);
+setInterval(()=>{ const pps=production(); if(pps>0){ earn(pps/10); checkAchievements(); } render(); },100);
+setInterval(save,10000);
+})();
+</script>
+</body>
+</html>
